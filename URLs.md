@@ -3,7 +3,13 @@ their groups / datasets, and attributes.
 
 ## Basics
 
-The URL consists of three parts, the `container`, the `group`, and the `attribute`.
+The URL consists of three parts, the `container`, the `group`, and the `attribute`:
+
+```
+container?group#attribute
+```
+
+Where the `container` specifies a path to the root of the container (usually file system or cloud storage), the `group` specifies a path to the group, relative to the container root, and the `attribute` specifies the path to an attribute relative to the group.
 
 ### Syntax
 
