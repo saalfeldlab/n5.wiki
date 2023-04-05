@@ -178,7 +178,7 @@ n5.getAttribute(group, "obj/a/b", Map.class); // returns {"c": "C"}
 Notice that it is possible to repeatedly access subfields of nested objects. In fact, the set of all attributes in 
 an N5 group is usually itself an object! We call it the "root object" and access it with the the path `"/"`
 
-```json
+```java
 n5.getAttribute(group, "/", Map.class);     // returns {"obj": {"a": {"b": {"c": "C"}}}}
 ```
 
