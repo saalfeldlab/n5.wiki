@@ -221,3 +221,23 @@ n5.setAttribute(group, "pet/likes", new String[]{"Micky"});
 n5.getAttribute(group, "pet", Map.class);   // {"name": "Pluto", "age": 93, "likes": ["Micky"]}
 ```
 
+### Details
+
+#### Special characters
+
+> :warning: **Warning** We strongly recommend against using forward and back slashes as key names.
+
+While we recommend against it, is it possible to use forward slash (`/`) or backslash `\` as field names for attributes.
+Since `/` is reserved to refer to the root attribute, it must be escaped with a backslash to refer to the literal string "/".
+
+> **Note**
+> In the java example below, backslash must itself be escaped, so the string `"\\"` refers to the single backslash 
+> character `\`.
+
+```java
+n5.setAttribute(group, "\\/", "fwdSlash");
+n5.getAttribute(group, "\\/", String.class );   // returns "fwdSlash"
+
+n5.setAttribute(group, "\\\\", "bckSlash");
+n5.getAttribute(group, "\\\\", String.class );   // returns "bckSlash"
+```
