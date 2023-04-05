@@ -48,10 +48,21 @@ URI:   scheme                        path                                   quer
 
 ## Attribute paths
 
+Summary:
+* The root attribute can be referenced with a single forward slash
+   * `"/"`
+* Fields by object can be referenced by their name 
+   * `"atrrname"`
+   * `"/attrname"` (equivalent to the above)
+* Reference sub-fields by name after delimiting with a forward slash `/`
+   * `"attrname/sub-attribute"`
+* Reference array elements with an index inside square brackets
+   * `"array[1]"`
+   * `"array/[1]"` (equivalent to the above)
 
 ### Basics
 
-When using the N5-API, metadata attributes are generally refered to by a string valued name or "key".
+When using the N5-API, metadata attributes are generally referred to by a string valued name or "key".
 For example, the version of an n5 container is stored at the key `"n5"`:
 
 ```json
