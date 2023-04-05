@@ -58,10 +58,12 @@ For example, the version of an n5 container is stored at the key `"n5"`:
 > **Note**
 > We will visualize attributes using JSON here, but the same principles will work for backends that do not store attributes with JSON (e.g. HDF5).
 
-Attributes can be written to a container using `N5Writer`s `setAttribute` method.
+Attributes can be written to a container using `N5Writer`'s `setAttribute( String group, String key, Object value)` method and
+read using `N5Reader`'s `getAttribute( String group, String key, Class class)` method.
 
 ```java
 n5.setAttribute("group", "six", 6);
+n5.getAttribute("group", "six", int.class); // returns 6
 ```
 
 <details>
@@ -74,7 +76,37 @@ n5.setAttribute("group", "six", 6);
 
 </details>
 
+where the examples here assume a variable `n5` exists of type `N5Writer`. Keys may be long and contain whitespace:
 
-Where the examples here assume a variable `n5` exists of type `N5Writer`.
+```java
+n5.setAttribute("group", "The Answer to the Ultimate Question of Life, The Universe, and Everything", 42);
+n5.getAttribute("group", "The Answer to the Ultimate Question of Life, The Universe, and Everything", int.class); // returns 42
+```
 
+The value of a given attribute can be a more complex type, such an array.
+
+```java
+n5.setAttribute(group, "array", new double[]{ 5, 6, 7, 8 });
+n5.getAttribute(group, "array", double[].class))); // returns [5.0, 6.0, 7.0, 8.0]
+```
+
+Individual elements of the array can be retrieved by adding `[i]` after the key, where `i` is an integer (zero-based indexing).
+N5 will return `null` for indexes outside the bounds of the array, including for negative values.
+
+```java
+n5.getAttribute(group, "array[0]", double.class); // returns 5.0
+n5.getAttribute(group, "array[2]", double.class); // returns 7.0
+n5.getAttribute(group, "array[9]", double.class); // returns null
+n5.getAttribute(group, "array[-1]", double.class); // returns null
+```
+
+This notation may be used to set array values as well. Arrays will grow in size if they 
+are too small to fit the requested (positive) index. Numeric arrays will be filled with zero.
+Non-numeric arrays will be filled with null. Setting the value at a negative array index does nothing. 
+
+```java
+n5.setAttribute(group, "array[1]", 0.6);    // array is now [ 5.0, 0.6, 7.0, 8.0 ]
+n5.setAttribute(group, "array[6]", 99.99);  // array is now [ 5.0, 0.6, 7.0, 8.0, 0.0, 0.0, 99.99 ]
+n5.setAttribute(group, "array[-5]", -5);    // array is now [ 5.0, 0.6, 7.0, 8.0, 0.0, 0.0, 99.99 ]
+```
 
