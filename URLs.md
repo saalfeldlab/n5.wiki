@@ -45,3 +45,36 @@ URI:   scheme                        path                                   quer
 
 ![URI flow diagram](https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/URI_syntax_diagram.svg/1920px-URI_syntax_diagram.svg.png)
 
+
+### Attribute paths
+
+When using the N5-API, metadata attributes are generally refered to by a string valued name or "key".
+For example, the version of an n5 container is stored at the key `"n5"`:
+
+```json
+{ "n5" : "2.6.1" }
+```
+
+> **Note**
+> We will visualize attributes using JSON here, but the same principles will work for backends that do not store attributes with JSON (e.g. HDF5).
+
+Attributes can be written to a container using `N5Writer`s `setAttribute` method.
+
+```java
+n5.setAttribute("group", "six", 6);
+```
+
+<details>
+
+<summary>the result</summary>
+
+```json
+{ "six" : 6 }
+```
+
+</details>
+
+
+Where the examples here assume a variable `n5` exists of type `N5Writer`.
+
+
