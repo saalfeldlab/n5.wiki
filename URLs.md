@@ -46,7 +46,10 @@ URI:   scheme                        path                                   quer
 ![URI flow diagram](https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/URI_syntax_diagram.svg/1920px-URI_syntax_diagram.svg.png)
 
 
-### Attribute paths
+## Attribute paths
+
+
+### Basics
 
 When using the N5-API, metadata attributes are generally refered to by a string valued name or "key".
 For example, the version of an n5 container is stored at the key `"n5"`:
@@ -81,7 +84,23 @@ where the examples here assume a variable `n5` exists of type `N5Writer`. Keys m
 ```java
 n5.setAttribute("group", "The Answer to the Ultimate Question of Life, The Universe, and Everything", 42);
 n5.getAttribute("group", "The Answer to the Ultimate Question of Life, The Universe, and Everything", int.class); // returns 42
+n5.getAttribute("group", "The Answer to the Ultimate Question of Life, The Universe, and Everything", String.class); // returns "42"
 ```
+
+Note that the requested output type need not be the same as the input type, it is only required that the requested type be
+We see above that `int` types may be interpreted as `String`s, but the reverse is not possible, in general.
+
+```java
+n5.setAttribute("group", "name", "Marie Daly");
+n5.getAttribute("group", "name", String.class); // returns "Marie Daly"
+n5.getAttribute("group", "name", int.class);    // returns null
+
+n5.setAttribute("group", "year", "1921");       // write the year as a string
+n5.getAttribute("group", "name", String.class); // returns "1921"
+n5.getAttribute("group", "name", int.class);    // returns 1921
+```
+
+### Arrays
 
 The value of a given attribute can be a more complex type, such an array.
 
@@ -94,9 +113,9 @@ Individual elements of the array can be retrieved by adding `[i]` after the key,
 N5 will return `null` for indexes outside the bounds of the array, including for negative values.
 
 ```java
-n5.getAttribute(group, "array[0]", double.class); // returns 5.0
-n5.getAttribute(group, "array[2]", double.class); // returns 7.0
-n5.getAttribute(group, "array[9]", double.class); // returns null
+n5.getAttribute(group, "array[0]", double.class);  // returns 5.0
+n5.getAttribute(group, "array[2]", double.class);  // returns 7.0
+n5.getAttribute(group, "array[9]", double.class);  // returns null
 n5.getAttribute(group, "array[-1]", double.class); // returns null
 ```
 
@@ -108,5 +127,97 @@ Non-numeric arrays will be filled with null. Setting the value at a negative arr
 n5.setAttribute(group, "array[1]", 0.6);    // array is now [ 5.0, 0.6, 7.0, 8.0 ]
 n5.setAttribute(group, "array[6]", 99.99);  // array is now [ 5.0, 0.6, 7.0, 8.0, 0.0, 0.0, 99.99 ]
 n5.setAttribute(group, "array[-5]", -5);    // array is now [ 5.0, 0.6, 7.0, 8.0, 0.0, 0.0, 99.99 ]
+```
+
+N5's `setAttribute` will always do what is requested when possible, even if it will overwrite data.
+If safety is necessary, developers should manually check if an attribute key is present. Use of the type `JsonElement` type is
+the most safe, because a non-null `JsonElement` will be returned if data of any type is present at the requested key.
+
+```
+n5.setAttribute(group, "array", new String[]{"destroy"});   // array is now [ "destroy" ]
+
+if( n5.getAttribute( group, "array", JsonElement.class ) == null )
+    n5.setAttribute(group, "array", new String[]{});   // array is still [ "destroy" ]
+
+if( n5.getAttribute( group, "array", double[].class ) == null )
+    n5.setAttribute(group, "array", new String[]{});   // array is now []
+```
+
+### Objects
+
+Objects are structures with "fields" that can be referenced by their String name. One way to set objects is by using a `Map`.
+
+
+```java
+Map a = Collections.singletonMap("a", "A");
+Map b = Collections.singletonMap("b", "B");
+Map c = Collections.singletonMap("c", "C");
+
+n5.setAttribute(group, "obj", a ); 
+n5.getAttribute(group, "obj", Map.class);   // returns {"a": "A"}
+```
+
+The value for an object's field can be any type, even another object. Individual fields for an object can be accessed
+by appending `/<field-name>` to the attribute name. For example:
+
+```java
+n5.setAttribute(group, "obj/a", b);
+n5.getAttribute(group, "obj", Map.class);   // returns {"a": {"b": "B"}}
+n5.getAttribute(group, "obj/a", Map.class); // returns {"b": "B"}
+
+n5.setAttribute(group, "obj/a", b);
+n5.getAttribute(group, "obj", Map.class);   // returns {"a": {"b": "B"}}
+n5.getAttribute(group, "obj/a", Map.class); // returns {"b": "B"}
+
+n5.setAttribute(group, "obj/a/b", c);
+n5.getAttribute(group, "obj", Map.class);     // returns {"a": {"b": {"c": "C"}}}
+n5.getAttribute(group, "obj/a", Map.class);   // returns {"b": {"c": "C"}}
+n5.getAttribute(group, "obj/a/b", Map.class); // returns {"c": "C"}
+```
+
+Notice that it is possible to repeatedly access subfields of nested objects. In fact, the set of all attributes in 
+an N5 group is usually itself an object! We call it the "root object" and access it with the the path `"/"`
+
+```json
+n5.getAttribute(group, "/", Map.class);     // returns {"obj": {"a": {"b": {"c": "C"}}}}
+```
+
+Besides `Map`s, one can set at attribute's value using general structured data, as an object. For example consider the `Pet`
+type with `String name` and `int age`.
+
+<details>
+
+<summary>Definition of `Pet`</summary>
+
+```java
+class Pet {
+    String name;
+    int age;
+
+    public Pet(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    public String toString() {
+        return String.format("pet %s is %d", name, age);
+    }
+}
+```
+
+</details>
+
+
+```java
+n5.setAttribute(group, "pet", new Pet("Pluto", 93));
+n5.getAttribute(group, "pet", Pet.class);   // returns Pet("Pluto", 93)
+n5.getAttribute(group, "pet", Map.class);   // {"name": "Pluto", "age": 93}
+```
+
+One can add fields to an attribute by setting the desired field.
+
+```java
+n5.setAttribute(group, "pet/likes", new String[]{"Micky"});
+n5.getAttribute(group, "pet", Map.class);   // {"name": "Pluto", "age": 93, "likes": ["Micky"]}
 ```
 
