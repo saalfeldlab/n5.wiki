@@ -48,6 +48,8 @@ URI:   scheme                        path                                   quer
 
 ## Attribute paths
 
+Code for the examples below can be found [here](https://github.com/saalfeldlab/n5/blob/ac2aea42caa2dfd5d88447d534512ed774e429b9/src/test/java/org/janelia/saalfeldlab/n5/demo/AttributePathDemo.java).
+
 Summary:
 * The root attribute can be referenced with a single forward slash
    * `"/"`
@@ -110,6 +112,24 @@ n5.setAttribute("group", "year", "1921");       // write the year as a string
 n5.getAttribute("group", "name", String.class); // returns "1921"
 n5.getAttribute("group", "name", int.class);    // returns 1921
 ```
+
+Setting the value of an existing attribute will overwrite the previous value.
+
+```
+n5.setAttribute("group", "animal", "aardvark");
+n5.setAttribute("group", "animal", new String[]{"bat", "cat", "dog"}); // overwrites "animal"
+n5.getAttribute("group", "name", String[].class); // ["bat", "cat", "dog"]
+```
+
+The entire json object may be referenced with the "root key" `/`. Setting the value of the root
+key will replace **all** attributes, and so should be done with care.
+
+```
+n5.gettAttribute("group", "/", JsonObject.class ); // 
+n5.setAttribute("group", "/", new JsonObject()); // write the empty object
+n5.gettAttribute("group", "/", JsonObject.class ); // {}
+```
+
 
 ### Arrays
 
@@ -230,6 +250,97 @@ One can add fields to an attribute by setting the desired field.
 ```java
 n5.setAttribute(group, "pet/likes", new String[]{"Micky"});
 n5.getAttribute(group, "pet", Map.class);   // {"name": "Pluto", "age": 93, "likes": ["Micky"]}
+```
+
+One does not need to manually create every level of nested objects, because
+are automatically created even if they do not exist. Arrays values are automatically 
+filled with zeros if setting them to a numeric value, or null otherwise. This examples sets
+the value of an integer inside several nested arrays and objects.
+
+```
+n5.removeAttribute(group, "/");
+// attributes.json contains:
+// null
+
+n5.setAttribute(group, "one/[2]/three/[4]", 5);
+// attributes.json contains:
+// {"one":[null,null,{"three":[0,0,0,0,5]}]}
+```
+
+### Removing attributes and nulls
+
+The `removeAttribute` methods can also be used to remove attributes. The first variant takes
+the group and attribute key as arguments, and returns nothing. The second variant also takes a 
+`Class<T>` argument and will return an object of type `T` if possible. If the value of the attribute
+cannot be parsed into the requested type, the attribute will not be removed, even if the key exists.
+
+```java
+n5.setAttribute(group, "cow", "moo");
+n5.setAttribute(group, "dog", "woof");
+n5.setAttribute(group, "sheep", "baa");
+// attributes.json contains:
+// {"sheep":"baa","cow":"moo","dog":"woof"}
+
+n5.removeAttribute(group, "cow"); // void method
+// attributes.json contains:
+// {"sheep":"baa","dog":"woof"}
+
+String theDogSays = n5.removeAttribute(group, "dog", String.class); // return "woof"
+// attributes.json contains:
+// {"sheep":"baa"}
+
+n5.removeAttribute(group, "sheep", int.class); // returns null because the value of "sheep" is not an int
+// attributes.json contains:
+// {"sheep":"baa"}
+
+String theSheepSays = n5.removeAttribute(group, "sheep", String.class)); // return "baa" 
+// attributes.json contains:
+// {}
+```
+
+By default, setting the value of an attribute to `null` will remove that attribute (i.e. the attribute's key
+will be removed). 
+
+```java
+n5.setAttribute(group, "attr", "value");
+// attributes.json contains:
+// {"attr":"value"}
+
+n5.setAttribute(group, "attr", null);
+// attributes.json contains: 
+// {}
+
+n5.setAttribute(group, "foo", 12);
+// attributes.json contains:
+// {"foo":12}
+
+n5.removeAttribute(group, "foo", "bar");
+// attributes.json contains:
+// {}
+```
+
+In cases where it is useful to write the value `null` into the attributes.json file, you must create 
+an `N5Writer` using a `GsonBuilder` with `serializeNulls` enabled.
+
+```java
+N5FSWriter n5 = new N5FSWriter( rootPath, new GsonBuilder().serializeNulls() );
+
+n5.setAttribute(group, "attr", "value");
+// attributes.json contains:
+// {"attr":"value"}
+
+n5.setAttribute(group, "attr", null);
+// attributes.json contains: 
+// {"attr":null}
+
+
+n5.setAttribute(group, "foo", 12);
+// attributes.json contains:
+// {"attr":null,"foo":12}
+
+n5.removeAttribute(group, "foo", "bar");
+// attributes.json contains:
+// {"attr":null}
 ```
 
 ### Details
