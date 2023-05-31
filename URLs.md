@@ -115,7 +115,7 @@ n5.getAttribute("group", "name", int.class);    // returns 1921
 
 Setting the value of an existing attribute will overwrite the previous value.
 
-```
+```java
 n5.setAttribute("group", "animal", "aardvark");
 n5.setAttribute("group", "animal", new String[]{"bat", "cat", "dog"}); // overwrites "animal"
 n5.getAttribute("group", "name", String[].class); // ["bat", "cat", "dog"]
@@ -124,7 +124,7 @@ n5.getAttribute("group", "name", String[].class); // ["bat", "cat", "dog"]
 The entire json object may be referenced with the "root key" `/`. Setting the value of the root
 key will replace **all** attributes, and so should be done with care.
 
-```
+```java
 n5.gettAttribute("group", "/", JsonObject.class ); // 
 n5.setAttribute("group", "/", new JsonObject()); // write the empty object
 n5.gettAttribute("group", "/", JsonObject.class ); // {}
@@ -164,7 +164,7 @@ N5's `setAttribute` will always do what is requested when possible, even if it w
 If safety is necessary, developers should manually check if an attribute key is present. Use of the type `JsonElement` type is
 the most safe, because a non-null `JsonElement` will be returned if data of any type is present at the requested key.
 
-```
+```java
 n5.setAttribute(group, "array", new String[]{"destroy"});   // array is now [ "destroy" ]
 
 if( n5.getAttribute( group, "array", JsonElement.class ) == null )
@@ -257,7 +257,7 @@ are automatically created even if they do not exist. Arrays values are automatic
 filled with zeros if setting them to a numeric value, or null otherwise. This examples sets
 the value of an integer inside several nested arrays and objects.
 
-```
+```java
 n5.removeAttribute(group, "/");
 // attributes.json contains:
 // null
