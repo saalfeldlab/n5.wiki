@@ -95,9 +95,9 @@ n5.getAttribute("group", "six", int.class); // returns 6
 where the examples here assume a variable `n5` exists of type `N5Writer`. Keys may be long and contain whitespace:
 
 ```java
-n5.setAttribute("group", "The Answer to the Ultimate Question of Life, The Universe, and Everything", 42);
-n5.getAttribute("group", "The Answer to the Ultimate Question of Life, The Universe, and Everything", int.class); // returns 42
-n5.getAttribute("group", "The Answer to the Ultimate Question of Life, The Universe, and Everything", String.class); // returns "42"
+n5.setAttribute("group", "The Answer to the Ultimate Question of Life", 42);
+n5.getAttribute("group", "The Answer to the Ultimate Question of Life", int.class); // returns 42
+n5.getAttribute("group", "The Answer to the Ultimate Question of Life", String.class); // returns "42"
 ```
 
 Note that the requested output type need not be the same as the input type, it is only required that the requested type be
