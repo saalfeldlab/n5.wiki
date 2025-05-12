@@ -21,5 +21,11 @@
 * How do we support the [`TransposeCodec`](https://zarr-specs.readthedocs.io/en/latest/v3/codecs/transpose/)
   * at the lowest level (n5-core)?
   * virtually using imglib2?
+* What is the behavior of existing methods `readBlock`, `writeBlock` for sharded datasets?
 
 ## notes
+
+### brainstorming w/ Caleb 12 May
+
+How do we want existing readBlock / writeBlock calls to behave? 
+i.e. do we optimize these at all?
