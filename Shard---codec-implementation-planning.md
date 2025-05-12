@@ -13,5 +13,11 @@
   - [ ] how it relates to writing scalable parallel code in general
   - [ ] how it relates to to n5-spark in particular
 
+### Decisions to make
+
+* Do we try to support nested sharding codecs, [which is valid](https://github.com/zarr-developers/zarr-specs/issues/327)
+* How do we support the [`TransposeCodec`](https://zarr-specs.readthedocs.io/en/latest/v3/codecs/transpose/)
+  * at the lowest level (n5-core)?
+  * virtually using imglib2?
 
 ## notes
