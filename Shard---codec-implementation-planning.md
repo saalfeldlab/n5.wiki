@@ -17,6 +17,10 @@
 
 ### Decisions to make
 
+* Does N5 the file format support sharding + multiple codecs?
+  * No
+  * but then current architecture that ties API to the n5 format is kinda weird.
+    * do we change this now?
 * Do we try to support nested sharding codecs, [which is valid](https://github.com/zarr-developers/zarr-specs/issues/327)
 * How do we support the [`TransposeCodec`](https://zarr-specs.readthedocs.io/en/latest/v3/codecs/transpose/)
   * at the lowest level (n5-core)?
