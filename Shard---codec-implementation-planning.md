@@ -9,6 +9,7 @@
 - [ ] Add in SplittabbleReadData https://github.com/saalfeldlab/n5/pull/140
 - [ ] low-level API details (e.g. naming. `DataBlockCodec` vs `ArrayCodec`, `Compressor` to `ByteCodec[]`s)
 - [ ] migrate things accepting just a `Compressor` to things accepting a `Codec[]`
+  - [ ] except for N5 specific stuff, if N5 does not support this feature
 
 
 ### medium term
