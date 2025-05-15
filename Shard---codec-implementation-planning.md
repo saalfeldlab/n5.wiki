@@ -25,10 +25,15 @@
   * No
   * but then current architecture that ties API to the n5 format is kinda weird.
     * do we change this now?
+* What are default behaviors / "scheduling policies" with respect to writing shards 
 * Do we try to support nested sharding codecs, [which is valid](https://github.com/zarr-developers/zarr-specs/issues/327)
+  * pro: would be nice to support anything that is valid for zarr3
+  * con: certainly more work
+  * could consider if we like the re-working of the API that would enable this more or less than the current state
 * How do we support the [`TransposeCodec`](https://zarr-specs.readthedocs.io/en/latest/v3/codecs/transpose/)
   * at the lowest level (n5-core)?
   * virtually using imglib2?
 * What is the behavior of existing methods `readBlock`, `writeBlock` for sharded datasets?
+
 
 ## notes
