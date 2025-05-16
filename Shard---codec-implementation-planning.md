@@ -4,10 +4,11 @@
 
 ### short term
 
-- [ ] Finalize ReadData PR https://github.com/saalfeldlab/n5/pull/137
+- [x] Finalize ReadData PR https://github.com/saalfeldlab/n5/pull/137
   - [ ] and https://github.com/saalfeldlab/n5/pull/139
 - [ ] Add in SplittabbleReadData https://github.com/saalfeldlab/n5/pull/140, 
    - compare to https://github.com/tpietzsch/n5/pull/1
+   - consider `slice`, `limit`, `split`, discussion [here](https://github.com/saalfeldlab/n5/pull/137#discussion_r1943872751)
 - [ ] low-level API details (e.g. naming. `DataBlockCodec` vs `ArrayCodec`, `Compressor` to `ByteCodec[]`s)
 - [ ] migrate things accepting just a `Compressor` to things accepting a `Codec[]`
   - [ ] except for N5 specific stuff, if N5 does not support this feature
