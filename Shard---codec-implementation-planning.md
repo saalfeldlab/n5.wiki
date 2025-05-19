@@ -13,6 +13,7 @@
 - [ ] migrate things accepting just a `Compressor` to things accepting a `Codec[]`
   - [ ] except for N5 specific stuff, if N5 does not support this feature
 - [ ] a shard is a block that returns blocks. this could be nice, but we don't have it now. do we go down this route?
+- [ ] fix locked file channel (see [#141](https://github.com/saalfeldlab/n5/issues/141))
 
 ### medium term
 
