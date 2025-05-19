@@ -12,7 +12,7 @@
 - [ ] low-level API details (e.g. naming. `DataBlockCodec` vs `ArrayCodec`, `Compressor` to `ByteCodec[]`s)
 - [ ] migrate things accepting just a `Compressor` to things accepting a `Codec[]`
   - [ ] except for N5 specific stuff, if N5 does not support this feature
-- [ ] a shard is a block that returns blocks. this could be nice, but we don't have it now
+- [ ] a shard is a block that returns blocks. this could be nice, but we don't have it now. do we go down this route?
 
 ### medium term
 
