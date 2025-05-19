@@ -20,6 +20,10 @@
   - [ ] how it relates to n5-imglib2
   - [ ] how it relates to writing scalable parallel code in general
   - [ ] how it relates to to n5-spark in particular
+- [ ] what is a good way to handle the multi-codec implementation
+- [ ] decide whether we're committing to sharding-as-a-codec
+  - [ ] if yes, we can handle things generically (e.g. nested shards), but its ugly
+  - [ ] if not, its nicer (e.g. shard info at "top level") but nested shards will be hard, or we just don't do it
 
 ### Decisions to make
 
