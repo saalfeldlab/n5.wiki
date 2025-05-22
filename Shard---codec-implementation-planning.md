@@ -75,5 +75,5 @@ Or use ArrayCodec to refer to the factory, and the DataBlockCodecs for the speci
 TODO for John. Do we have tests for `ConcatenatedBytesCodecs`? Write some if not.
 
 What should ReadData do when trying to read with a KVA for a key that does not exist?  
-Caleb: Would be nice for them to throw the runtime N5NoSuchKeyException.
-Tobi: add partial read methods to the KVA. and FileSplittableReadData wraps a KVA, and the KVA throws if no such key is thrown. 
+Caleb: Would be nice for them to throw the runtime N5NoSuchKeyException.<br>
+Tobi: add partial read methods to the KVA. and FileSplittableReadData wraps a KVA, and the KVA throws if no such key is thrown. Tobi is happy with ReadData methods throwing `N5IOException`.
