@@ -66,4 +66,4 @@ a.inputStream();
 
 When adding blocks to an existing shard, it would would be interesting to be able to avoid decompressing blocks when reading, just to re-compress them again when writing. This would involve reading them into "raw" `ReadData` structures, then directly writing the bytes out again (just not through compressors).
 
-Consider making every ReadData splittable, with a default implementation to materialize. Infinite streams may be tricky, but would have to keep partially materialized ReadData.
+Consider making every ReadData splittable, with a default implementation to materialize. Infinite streams may be tricky, but would have to keep partially materialized ReadData. Tobi agrees that we should avoid materializing unless necessary.  We do need to be careful for ReadData over InputStreams. 
