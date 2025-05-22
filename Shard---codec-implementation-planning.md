@@ -60,3 +60,7 @@ a.inputStream();
 ```
 
 ## notes
+
+### 2025 May 22
+
+When adding blocks to an existing shard, it would would be interesting to be able to avoid decompressing blocks when reading, just to re-compress them again when writing. 
