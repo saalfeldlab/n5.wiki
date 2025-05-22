@@ -46,5 +46,17 @@
 
 * lazy splittable ReadData
   * `splittable` does not immediately call `materialize`, but only when a read operation occurs
+* operations on a ReadData can sometimes change its behavior (invalidate data)
+* what happens if we get a ReadData from a kva for a key that does not exist
+
+#### example
+
+```java
+InputStream inputStream = ...;
+ReadData a = ReadData.from(inputStream);
+byte[] data = a.allBytes();
+a.inputStream();
+
+```
 
 ## notes
