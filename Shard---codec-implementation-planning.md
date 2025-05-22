@@ -71,3 +71,5 @@ Consider making every ReadData splittable, with a default implementation to mate
 DataBlockCodec and ArrayCodec do the same thing. Right now, we think we'll keep ArrayCodec. 
 Or use ArrayCodec to refer to the factory, and the DataBlockCodecs for the specific types(?). 
 (John is not totally sure what this refers to, but Caleb and Tobi know).
+
+TODO for John. Do we have tests for `ConcatenatedBytesCodecs`? Write some if not.
