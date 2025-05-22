@@ -7,6 +7,7 @@
 - [x] Finalize ReadData PR https://github.com/saalfeldlab/n5/pull/137
   - [ ] and https://github.com/saalfeldlab/n5/pull/139
 - [ ] Add in SplittabbleReadData https://github.com/saalfeldlab/n5/pull/140, 
+   - in progress on branch [`wip/codecsReadData`](https://github.com/saalfeldlab/n5/tree/wip/codecsReadData)
    - compare to https://github.com/tpietzsch/n5/pull/1
    - consider `slice`, `limit`, `split`, discussion [here](https://github.com/saalfeldlab/n5/pull/137#discussion_r1943872751)
 - [ ] low-level API details (e.g. naming. `DataBlockCodec` vs `ArrayCodec`, `Compressor` to `ByteCodec[]`s)
