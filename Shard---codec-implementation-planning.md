@@ -42,5 +42,9 @@
   * virtually using imglib2?
 * What is the behavior of existing methods `readBlock`, `writeBlock` for sharded datasets?
 
+### ReadData ideas
+
+* lazy splittable ReadData
+  * `splittable` does not immediately call `materialize`, but only when a read operation occurs
 
 ## notes
