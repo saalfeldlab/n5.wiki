@@ -29,7 +29,8 @@
   - [ ] if not, its nicer (e.g. shard info at "top level") but nested shards will be hard, or we just don't do it
 
 ### Decisions to make
-
+inal int[] blockSize = new int[blockInterval.numDimensions()];
+			Arrays.setAll(blockSize, d -> (int) blockInterval.dimension(d))
 * Does N5 the file format support sharding + multiple codecs?
   * No
   * but then current architecture that ties API to the n5 format is kinda weird.
@@ -84,3 +85,5 @@ Tobi: add partial read methods to the KVA. and FileSplittableReadData wraps a KV
 with Stephan.
 
 "unsharded" datasets will report a shard size of 1 block.
+
+n5-imglib2 and n5"core" should share whatever utility method determines the shard to which a set of blocks belong.
