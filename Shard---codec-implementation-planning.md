@@ -78,3 +78,9 @@ TODO for John. Do we have tests for `ConcatenatedBytesCodecs`? Write some if not
 What should ReadData do when trying to read with a KVA for a key that does not exist?  
 Caleb: Would be nice for them to throw the runtime N5NoSuchKeyException.<br>
 Tobi: add partial read methods to the KVA. and FileSplittableReadData wraps a KVA, and the KVA throws if no such key is thrown. Tobi is happy with ReadData methods throwing `N5IOException`.
+
+### 2025 May 23
+
+with Stephan.
+
+"unsharded" datasets will report a shard size of 1 block.
