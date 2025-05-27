@@ -6,6 +6,7 @@
 
 - [x] Finalize ReadData PR https://github.com/saalfeldlab/n5/pull/137
   - [ ] and https://github.com/saalfeldlab/n5/pull/139
+- [ ] refactor methods in `ShardParameters`
 - [ ] Add in SplittabbleReadData https://github.com/saalfeldlab/n5/pull/140, 
    - in progress on branch [`wip/codecsReadData`](https://github.com/saalfeldlab/n5/tree/wip/codecsReadData)
    - compare to https://github.com/tpietzsch/n5/pull/1
@@ -87,3 +88,7 @@ with Stephan.
 "unsharded" datasets will report a shard size of 1 block.
 
 n5-imglib2 and n5"core" should share whatever utility method determines the shard to which a set of blocks belong.
+
+### 2025 May 27
+
+- consider renaming "BytesCodec"
