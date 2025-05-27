@@ -92,3 +92,5 @@ n5-imglib2 and n5"core" should share whatever utility method determines the shar
 ### 2025 May 27
 
 - consider renaming "BytesCodec"
+- should one be allowed to get a Shard for a non-sharded dataset
+  - if we do, we should have a Shard type that holds one Block and nothing else
