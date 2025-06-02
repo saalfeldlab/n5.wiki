@@ -17,6 +17,9 @@
   - [ ] except for N5 specific stuff, if N5 does not support this feature
 - [ ] a shard is a block that returns blocks. this could be nice, but we don't have it now. do we go down this route?
 - [ ] fix locked file channel (see [#141](https://github.com/saalfeldlab/n5/issues/141))
+- [x] TODO for John. Do we have tests for `ConcatenatedBytesCodecs`? Write some if not. [done](https://github.com/saalfeldlab/n5/commit/19af7cc5411c3a5da1b929e87f49eb4686b9826d)
+- [ ] update n5-zarr 
+  -  in progress in [`wip/codecsShards`](https://github.com/saalfeldlab/n5-zarr/tree/wip/codecsShards) and [`wip/codecsReadData-refactor`](https://github.com/saalfeldlab/n5-zarr/tree/wip/codecsReadData-refactor)
 
 ### medium term
 
@@ -74,7 +77,7 @@ DataBlockCodec and ArrayCodec do the same thing. Right now, we think we'll keep 
 Or use ArrayCodec to refer to the factory, and the DataBlockCodecs for the specific types(?). 
 (John is not totally sure what this refers to, but Caleb and Tobi know).
 
-- [x] TODO for John. Do we have tests for `ConcatenatedBytesCodecs`? Write some if not. [done](https://github.com/saalfeldlab/n5/commit/19af7cc5411c3a5da1b929e87f49eb4686b9826d)
+
 
 What should ReadData do when trying to read with a KVA for a key that does not exist?  
 Caleb: Would be nice for them to throw the runtime N5NoSuchKeyException.<br>
