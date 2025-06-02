@@ -74,7 +74,7 @@ DataBlockCodec and ArrayCodec do the same thing. Right now, we think we'll keep 
 Or use ArrayCodec to refer to the factory, and the DataBlockCodecs for the specific types(?). 
 (John is not totally sure what this refers to, but Caleb and Tobi know).
 
-TODO for John. Do we have tests for `ConcatenatedBytesCodecs`? Write some if not.
+- [x] TODO for John. Do we have tests for `ConcatenatedBytesCodecs`? Write some if not. [done](https://github.com/saalfeldlab/n5/commit/19af7cc5411c3a5da1b929e87f49eb4686b9826d)
 
 What should ReadData do when trying to read with a KVA for a key that does not exist?  
 Caleb: Would be nice for them to throw the runtime N5NoSuchKeyException.<br>
