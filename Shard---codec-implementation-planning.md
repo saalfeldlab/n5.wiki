@@ -110,6 +110,8 @@ n5-imglib2 and n5-"core" should share whatever utility method determines the sha
 
 Many of the above were motivated when updating n5-zarr [here](https://github.com/saalfeldlab/n5-zarr/tree/wip/codecsReadData-refactor)
 
+Aside: N5DataBlockCodec is technically not a DeterministicSizeCodec (one also has to know the data type)
+
 For future:
 
 * document and go over serialization annotations.
