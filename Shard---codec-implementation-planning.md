@@ -107,3 +107,5 @@ n5-imglib2 and n5-"core" should share whatever utility method determines the sha
 * [DataBlock decoding problem](https://github.com/saalfeldlab/n5/commit/1da816245d50f1748d6e85cb7fb84c294c2bcc9b)
 * significant `DatasetAttributes` [constructor changes](https://github.com/saalfeldlab/n5/commit/eb3fca2c91e0f24d0defe8c558d780604d4bafdb)
   * related, [make ConcatenatedByteCodec public,](https://github.com/saalfeldlab/n5/commit/a69f025387b46cc889df967e7f17faaf5eabacee) but this would be good to change
+
+Many of the above were motivated when updating n5-zarr [here](https://github.com/saalfeldlab/n5-zarr/tree/wip/codecsReadData-refactor)
