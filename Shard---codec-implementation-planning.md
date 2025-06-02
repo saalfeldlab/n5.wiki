@@ -47,6 +47,7 @@
   * at the lowest level (n5-core)?
   * virtually using imglib2?
 * What is the behavior of existing methods `readBlock`, `writeBlock` for sharded datasets?
+* What is the behavior of new methods `readShard`, `writeShard` for un-sharded datasets?
 
 ### ReadData ideas
 
