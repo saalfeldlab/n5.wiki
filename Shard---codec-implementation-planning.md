@@ -62,7 +62,7 @@
 InputStream inputStream = ...;
 ReadData a = ReadData.from(inputStream);
 byte[] data = a.allBytes();
-a.inputStream();
+a.inputStream();here
 
 ```
 
@@ -98,3 +98,12 @@ n5-imglib2 and n5-"core" should share whatever utility method determines the sha
 - consider renaming "BytesCodec"
 - should one be allowed to get a Shard for a non-sharded dataset
   - if we do, we should have a Shard type that holds one Block and nothing else
+
+### 2025 June 02
+
+* [Attribute path normalization refactor](https://github.com/saalfeldlab/n5/commit/5d13af6d8b9f757da34dc3c1fe04cedac38533b2)
+* Exception handling changes
+* Invalid block behavior [test](https://github.com/saalfeldlab/n5/commit/d7c9d35e64f44546cbc740eee0fe06c87cbfdfd3) and [issue](https://github.com/saalfeldlab/n5/issues/153)
+* [DataBlock decoding problem](https://github.com/saalfeldlab/n5/commit/1da816245d50f1748d6e85cb7fb84c294c2bcc9b)
+* significant `DatasetAttributes` [constructor changes](https://github.com/saalfeldlab/n5/commit/eb3fca2c91e0f24d0defe8c558d780604d4bafdb)
+  * related, [make ConcatenatedByteCodec public,](https://github.com/saalfeldlab/n5/commit/a69f025387b46cc889df967e7f17faaf5eabacee) but this would be good to change
