@@ -90,7 +90,8 @@ with Stephan.
 
 "unsharded" datasets will report a shard size of 1 block.
 
-n5-imglib2 and n5"core" should share whatever utility method determines the shard to which a set of blocks belong.
+n5-imglib2 and n5-"core" should share whatever utility method determines the shard to which a set of blocks belong.
+(Note: these methods are currently [in `ShardParameters`](https://github.com/saalfeldlab/n5/blob/5d13af6d8b9f757da34dc3c1fe04cedac38533b2/src/main/java/org/janelia/saalfeldlab/n5/shard/ShardParameters.java#L175-L202))
 
 ### 2025 May 27
 
