@@ -102,7 +102,7 @@ n5-imglib2 and n5-"core" should share whatever utility method determines the sha
 ### 2025 June 02
 
 * [Attribute path normalization refactor](https://github.com/saalfeldlab/n5/commit/5d13af6d8b9f757da34dc3c1fe04cedac38533b2)
-* Exception handling changes
+* [Exception handling changes](https://github.com/saalfeldlab/n5/commit/2acc2816a88377f6518b20ad24760bd7cde73d6c)
 * Invalid block behavior [test](https://github.com/saalfeldlab/n5/commit/d7c9d35e64f44546cbc740eee0fe06c87cbfdfd3) and [issue](https://github.com/saalfeldlab/n5/issues/153)
 * [DataBlock decoding problem](https://github.com/saalfeldlab/n5/commit/1da816245d50f1748d6e85cb7fb84c294c2bcc9b)
 * significant `DatasetAttributes` [constructor changes](https://github.com/saalfeldlab/n5/commit/eb3fca2c91e0f24d0defe8c558d780604d4bafdb)
