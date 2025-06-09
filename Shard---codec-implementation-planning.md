@@ -5,7 +5,7 @@
 ### short term
 
 - [x] Finalize ReadData PR https://github.com/saalfeldlab/n5/pull/137
-  - [ ] and https://github.com/saalfeldlab/n5/pull/139
+  - [ ] (outdated) <strike>and https://github.com/saalfeldlab/n5/pull/139</strike> 
 - [ ] refactor methods in `ShardParameters`
 - [ ] Add in SplittabbleReadData https://github.com/saalfeldlab/n5/pull/140, 
    - in progress on branch [`wip/codecsReadData`](https://github.com/saalfeldlab/n5/tree/wip/codecsReadData)
