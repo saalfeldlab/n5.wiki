@@ -115,3 +115,10 @@ Aside: N5DataBlockCodec is technically not a DeterministicSizeCodec (one also ha
 For future:
 
 * document and go over serialization annotations.
+
+### 2025 June 12
+
+Ideas looking ahead to convenience for parallel writing:
+* LazyDataBlock that takes a `Function<Position,(datatype)>` or something that generates the block data on the fly when needed
+* Methods that iterate over shards / blocks in a sensible way
+* methods that take the function above and write in parallel in a sensible way
