@@ -138,6 +138,8 @@ For future:
    * Shard interface and implementations (VirtualShard, InMemoryShard)
    * new API methods N5Reader#readShard, N5Writer#writeShard
 
+* Later, consider something in-between `materialize().size()` and `size()`, which does not read *data*, but queries the backend to find the size (if possible)
+
 Ideas looking ahead to convenience for parallel writing:
 * something called `LazyDataBlock` or similar that takes a `Supplier<(datatype)>` or something that generates the block data on the fly when needed
   * also potentially useful if we read a whole shard but don't want to decode every block, the supplier in this case could be the decoding operation over the correct part of the whole shard's ReadData
