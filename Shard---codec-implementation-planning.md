@@ -127,7 +127,7 @@ For future:
 * which of the current open PRs can we merge now?
    * given that changes are always possible (even big ones)
    * Do the KVA exception stuff in the exception PR tomorrow, then merge it.
-   * rebase into the others
+      * and any necessary downstream changes (in compressions and backends)
 * ReadData behavior (currently outlined in tests)
    * when are out of bounds exceptions thrown
    * `-1` as a length argument means "to the end"
