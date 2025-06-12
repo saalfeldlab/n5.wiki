@@ -118,6 +118,13 @@ For future:
 
 ### 2025 June 12
 
+* Decisions we've made
+  * We will remove `split`
+
+
+* Deciding on the boundary of `IOException` vs `N5Exception`
+   * allow lambdas to throw `N5Exception`
+   * KVA methods should throw N5Exception: (lockForReading, lockForWriting, list, etc)
 * which of the current open PRs can we merge now?
    * given that changes are always possible (even big ones)
 * ReadData behavior (currently outlined in tests)
