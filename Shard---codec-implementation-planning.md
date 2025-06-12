@@ -145,3 +145,8 @@ Ideas looking ahead to convenience for parallel writing:
   * also potentially useful if we read a whole shard but don't want to decode every block, the supplier in this case could be the decoding operation over the correct part of the whole shard's ReadData
 * Methods that iterate over shards / blocks in a sensible way
 * Nethods that take the function above and write in parallel in a sensible way
+
+Doc:
+* writeShard overwrites
+* writeBlock overwrites
+* writeBlocks merges shard (if sharded)
