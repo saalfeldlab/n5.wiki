@@ -150,3 +150,6 @@ Doc:
 * writeShard overwrites
 * writeBlock overwrites
 * writeBlocks merges shard (if sharded)
+
+A Shard perhaps should not contain DataBlocks, but "StagedDataBlocks"
+where staged means "read" but not decoded.
