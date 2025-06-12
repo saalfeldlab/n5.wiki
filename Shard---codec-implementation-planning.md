@@ -153,3 +153,4 @@ Doc:
 
 A Shard perhaps should not contain DataBlocks, but "StagedDataBlocks"
 where staged means "read" but not decoded.
+Different "flavors" of shards would be useful in general.
