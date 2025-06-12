@@ -120,11 +120,15 @@ For future:
 
 * which of the current open PRs can we merge now?
    * given that changes are always possible (even big ones)
+* ReadData behavior (currently outlined in tests)
+   * when are out of bounds exceptions thrown
+   * `-1` as a length argument means "to the end"
+   * zero length?
 * sharding will be the next PR, will include:
-  * ShardingCodec
-  * DatasetAttribute additions
-  * Shard interface and implementations (VirtualShard, InMemoryShard)
-  * new API methods N5Reader#readShard, N5Writer#writeShard
+   * ShardingCodec
+   * DatasetAttribute additions
+   * Shard interface and implementations (VirtualShard, InMemoryShard)
+   * new API methods N5Reader#readShard, N5Writer#writeShard
 
 Ideas looking ahead to convenience for parallel writing:
 * something called `LazyDataBlock` or similar that takes a `Supplier<(datatype)>` or something that generates the block data on the fly when needed
