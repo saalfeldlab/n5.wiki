@@ -121,12 +121,13 @@ For future:
 * Decisions we've made
   * We will remove `split`
 
-
 * Deciding on the boundary of `IOException` vs `N5Exception`
    * allow lambdas to throw `N5Exception`
    * KVA methods should throw N5Exception: (lockForReading, lockForWriting, list, etc)
 * which of the current open PRs can we merge now?
    * given that changes are always possible (even big ones)
+   * Do the KVA exception stuff in the exception PR tomorrow, then merge it.
+   * rebase into the others
 * ReadData behavior (currently outlined in tests)
    * when are out of bounds exceptions thrown
    * `-1` as a length argument means "to the end"
