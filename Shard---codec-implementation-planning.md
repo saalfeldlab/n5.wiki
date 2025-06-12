@@ -119,6 +119,7 @@ For future:
 ### 2025 June 12
 
 Ideas looking ahead to convenience for parallel writing:
-* something called `LazyDataBlock` or similar that takes a `Function<Position,(datatype)>` or something that generates the block data on the fly when needed
+* something called `LazyDataBlock` or similar that takes a `Supplier<(datatype)>` or something that generates the block data on the fly when needed
+  * also potentially useful if we read a whole shard but don't want to decode every block, the supplier in this case could be the decoding operation over the correct part of the whole shard's ReadData
 * Methods that iterate over shards / blocks in a sensible way
 * Nethods that take the function above and write in parallel in a sensible way
