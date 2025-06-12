@@ -119,6 +119,6 @@ For future:
 ### 2025 June 12
 
 Ideas looking ahead to convenience for parallel writing:
-* LazyDataBlock that takes a `Function<Position,(datatype)>` or something that generates the block data on the fly when needed
+* something called `LazyDataBlock` or similar that takes a `Function<Position,(datatype)>` or something that generates the block data on the fly when needed
 * Methods that iterate over shards / blocks in a sensible way
-* methods that take the function above and write in parallel in a sensible way
+* Nethods that take the function above and write in parallel in a sensible way
