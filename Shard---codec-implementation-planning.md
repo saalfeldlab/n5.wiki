@@ -19,7 +19,8 @@
 - [ ] fix locked file channel (see [#141](https://github.com/saalfeldlab/n5/issues/141))
 - [x] TODO for John. Do we have tests for `ConcatenatedBytesCodecs`? Write some if not. [done](https://github.com/saalfeldlab/n5/commit/19af7cc5411c3a5da1b929e87f49eb4686b9826d)
 - [ ] update n5-zarr 
-  -  in progress in [`wip/codecsShards`](https://github.com/saalfeldlab/n5-zarr/tree/wip/codecsShards) and [`wip/codecsReadData-refactor`](https://github.com/saalfeldlab/n5-zarr/tree/wip/codecsReadData-refactor)
+  -  in progress in [`wip/codecsShards`](https://github.com/saalfeldlab/n5-zarr/tree/wip/codecsShards) and [`wip/codecsReadData-refactor`](https://github.com/saalfeldlab/n5-zarr/tree/wip/codecsReadData-refactor)k
+
 
 ### medium term
 
@@ -31,6 +32,7 @@
 - [ ] decide whether we're committing to sharding-as-a-codec
   - [ ] if yes, we can handle things generically (e.g. nested shards), but its ugly
   - [ ] if not, its nicer (e.g. shard info at "top level") but nested shards will be hard, or we just don't do it
+- [ ] remove lockForReading and lockForWriting from KVAs
 
 ### Decisions to make
 
