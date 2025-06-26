@@ -51,6 +51,10 @@
   * virtually using imglib2?
 * What is the behavior of existing methods `readBlock`, `writeBlock` for sharded datasets?
 * What is the behavior of new methods `readShard`, `writeShard` for un-sharded datasets?
+* Do we change the hierarchy
+  * Lots of things (too many?) are in a single package `org.janelia.saalfeldlab.n5`
+  * making subpackages could help when keeping things package protected
+  * e.g. "blocks", "readdata", "kva", etc
 
 ### ReadData ideas
 
