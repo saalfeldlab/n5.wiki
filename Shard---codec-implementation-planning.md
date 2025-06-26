@@ -1,5 +1,11 @@
-[Current work in progress](https://github.com/saalfeldlab/n5/tree/wip/codecsReadData)
 
+## PRs
+- [x] [Add slice and limit methods to ReadData](https://github.com/saalfeldlab/n5/pull/156)
+- [ ] [Codecs and serialization](https://github.com/saalfeldlab/n5/pull/157)
+- [ ] [LazyInputStream](https://github.com/saalfeldlab/n5/pull/159)
+
+## relevant branches
+* [codecsReadData](https://github.com/saalfeldlab/n5/tree/wip/codecsReadData)
 
 ## TODOs
 
