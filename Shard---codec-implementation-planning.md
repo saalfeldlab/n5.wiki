@@ -11,6 +11,7 @@
 
 ### short term
 
+- [ ] release current master as of (2025-June-26)
 - [ ] Add and run benchmarks (see [Tobi's comment](https://github.com/saalfeldlab/n5/pull/156#discussion_r2149745219))
 - [ ] refactor methods in `ShardParameters`
 - [ ] low-level API details (e.g. naming. `DataBlockCodec` vs `ArrayCodec`, `Compressor` to `ByteCodec[]`s)
