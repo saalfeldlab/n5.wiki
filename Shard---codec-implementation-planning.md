@@ -37,25 +37,25 @@
 
 ### Decisions to make
 
-* Does N5 the file format support sharding + multiple codecs?
-  * No
-  * but then current architecture that ties API to the n5 format is kinda weird.
-    * do we change this now?
+- Does N5 the file format support sharding + multiple codecs?
+  - No
+  - but then current architecture that ties API to the n5 format is kinda weird.
+    *- do we change this now?
 * What are default behaviors / "scheduling policies" with respect to writing shards 
-* Do we try to support nested sharding codecs, [which is valid](https://github.com/zarr-developers/zarr-specs/issues/327)
-  * pro: would be nice to support anything that is valid for zarr3
-  * con: certainly more work
-  * could consider if we like the re-working of the API that would enable this more or less than the current state
-* How do we support the [`TransposeCodec`](https://zarr-specs.readthedocs.io/en/latest/v3/codecs/transpose/)
-  * at the lowest level (n5-core)?
-  * virtually using imglib2?
-* What is the behavior of existing methods `readBlock`, `writeBlock` for sharded datasets?
-* What is the behavior of new methods `readShard`, `writeShard` for un-sharded datasets?
-* Do we change the hierarchy
-  * Lots of things (too many?) are in a single package `org.janelia.saalfeldlab.n5`
-  * making subpackages could help when keeping things package protected
-  * e.g. "blocks", "readdata", "kva", etc
-  * John will make an issue
+- Do we try to support nested sharding codecs, [which is valid](https://github.com/zarr-developers/zarr-specs/issues/327)
+  - pro: would be nice to support anything that is valid for zarr3
+  - con: certainly more work
+  - could consider if we like the re-working of the API that would enable this more or less than the current state
+- How do we support the [`TransposeCodec`](https://zarr-specs.readthedocs.io/en/latest/v3/codecs/transpose/)
+  - at the lowest level (n5-core)?
+  - virtually using imglib2?
+- What is the behavior of existing methods `readBlock`, `writeBlock` for sharded datasets?
+- What is the behavior of new methods `readShard`, `writeShard` for un-sharded datasets?
+- Do we change the hierarchy
+  - Lots of things (too many?) are in a single package `org.janelia.saalfeldlab.n5`
+  - making subpackages could help when keeping things package protected
+  - e.g. "blocks", "readdata", "kva", etc
+  - John will make an issue
 - do we remove lockForReading and lockForWriting from KVAs?
   - this should work in principle, because not every backend can lock
   - but Preibisch uses this api, so there will be fallout, and will 
