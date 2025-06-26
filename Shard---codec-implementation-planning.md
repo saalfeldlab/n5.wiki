@@ -1,23 +1,18 @@
 [Current work in progress](https://github.com/saalfeldlab/n5/tree/wip/codecsReadData)
 
+
 ## TODOs
 
 ### short term
 
-- [x] Finalize ReadData PR https://github.com/saalfeldlab/n5/pull/137
-  - [x] (outdated) <strike>and https://github.com/saalfeldlab/n5/pull/139</strike> 
+- [ ] Add and run benchmarks (see [Tobi's comment](https://github.com/saalfeldlab/n5/pull/156#discussion_r2149745219))
 - [ ] refactor methods in `ShardParameters`
-- [x] Add in SplittabbleReadData https://github.com/saalfeldlab/n5/pull/140, 
-   - in progress on branch [`wip/codecsReadData`](https://github.com/saalfeldlab/n5/tree/wip/codecsReadData)
-   - compare to https://github.com/tpietzsch/n5/pull/1
-   - consider `slice`, `limit`, `split`, discussion [here](https://github.com/saalfeldlab/n5/pull/137#discussion_r1943872751)
-   - consider `head`, `tail` methods.
 - [ ] low-level API details (e.g. naming. `DataBlockCodec` vs `ArrayCodec`, `Compressor` to `ByteCodec[]`s)
 - [ ] migrate things accepting just a `Compressor` to things accepting a `Codec[]`
   - [ ] except for N5 specific stuff, if N5 does not support this feature
 - [ ] a shard is a block that returns blocks. this could be nice, but we don't have it now. do we go down this route?
 - [ ] fix locked file channel (see [#141](https://github.com/saalfeldlab/n5/issues/141))
-- [x] TODO for John. Do we have tests for `ConcatenatedBytesCodecs`? Write some if not. [done](https://github.com/saalfeldlab/n5/commit/19af7cc5411c3a5da1b929e87f49eb4686b9826d)
+
 - [ ] update n5-zarr 
   -  in progress in [`wip/codecsShards`](https://github.com/saalfeldlab/n5-zarr/tree/wip/codecsShards) and [`wip/codecsReadData-refactor`](https://github.com/saalfeldlab/n5-zarr/tree/wip/codecsReadData-refactor)k
 
@@ -32,7 +27,7 @@
 - [ ] decide whether we're committing to sharding-as-a-codec
   - [ ] if yes, we can handle things generically (e.g. nested shards), but its ugly
   - [ ] if not, its nicer (e.g. shard info at "top level") but nested shards will be hard, or we just don't do it
-- [ ] remove lockForReading and lockForWriting from KVAs
+- [ ] remove lockForReading and lockForWriting from KVAs?
 
 ### Decisions to make
 
@@ -103,12 +98,14 @@ n5-imglib2 and n5-"core" should share whatever utility method determines the sha
 
 ### 2025 June 02
 
-* [Attribute path normalization refactor](https://github.com/saalfeldlab/n5/commit/5d13af6d8b9f757da34dc3c1fe04cedac38533b2)
+* [Attribute path normalization refactor](https- [x] Finalize ReadData PR https://github.com/saalfeldlab/n5/pull/137
+  - [x] (outdated) <strike>and https://github.com/saalfeldlab/n5/pull/139</strike> ://github.com/saalfeldlab/n5/commit/5d13af6d8b9f757da34dc3c1fe04cedac38533b2)
 * [Exception handling changes](https://github.com/saalfeldlab/n5/commit/2acc2816a88377f6518b20ad24760bd7cde73d6c)
 * Invalid block behavior [test](https://github.com/saalfeldlab/n5/commit/d7c9d35e64f44546cbc740eee0fe06c87cbfdfd3) and [issue](https://github.com/saalfeldlab/n5/issues/153)
 * [DataBlock decoding problem](https://github.com/saalfeldlab/n5/commit/1da816245d50f1748d6e85cb7fb84c294c2bcc9b)
 * significant `DatasetAttributes` [constructor changes](https://github.com/saalfeldlab/n5/commit/eb3fca2c91e0f24d0defe8c558d780604d4bafdb)
-  * related, [make ConcatenatedByteCodec public,](https://github.com/saalfeldlab/n5/commit/a69f025387b46cc889df967e7f17faaf5eabacee) but this would be good to change
+  * related, [make ConcatenatedByteCodec public- [x] Finalize ReadData PR https://github.com/saalfeldlab/n5/pull/137
+  - [x] (outdated) <strike>and https://github.com/saalfeldlab/n5/pull/139</strike> ,](https://github.com/saalfeldlab/n5/commit/a69f025387b46cc889df967e7f17faaf5eabacee) but this would be good to change
 
 Many of the above were motivated when updating n5-zarr [here](https://github.com/saalfeldlab/n5-zarr/tree/wip/codecsReadData-refactor)
 
@@ -156,3 +153,14 @@ Doc:
 A Shard perhaps should not contain DataBlocks, but "StagedDataBlocks"
 where staged means "read" but not decoded.
 Different "flavors" of shards would be useful in general.
+
+## Done
+
+- [x] Finalize ReadData PR https://github.com/saalfeldlab/n5/pull/137
+  - [x] (outdated) <strike>and https://github.com/saalfeldlab/n5/pull/139</strike>
+- [x] Add in SplittabbleReadData https://github.com/saalfeldlab/n5/pull/140, 
+   - in progress on branch [`wip/codecsReadData`](https://github.com/saalfeldlab/n5/tree/wip/codecsReadData)
+   - compare to https://github.com/tpietzsch/n5/pull/1
+   - consider `slice`, `limit`, `split`, discussion [here](https://github.com/saalfeldlab/n5/pull/137#discussion_r1943872751)
+   - consider `head`, `tail` methods.
+- [x] TODO for John. Do we have tests for `ConcatenatedBytesCodecs`? Write some if not. [done](https://github.com/saalfeldlab/n5/commit/19af7cc5411c3a5da1b929e87f49eb4686b9826d)
