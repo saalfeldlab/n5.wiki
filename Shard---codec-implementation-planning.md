@@ -33,12 +33,7 @@
 - [ ] decide whether we're committing to sharding-as-a-codec
   - [ ] if yes, we can handle things generically (e.g. nested shards), but its ugly
   - [ ] if not, its nicer (e.g. shard info at "top level") but nested shards will be hard, or we just don't do it
-- [ ] remove lockForReading and lockForWriting from KVAs?
-  - this should work in principle, because not every backend can lock
-  - but Preibisch uses this api, so there will be fallout, and will 
-  - so maybe deprecate them?
-  - would need a new write API, what does it look like?
-    - e.g. `KeyValueAccess.write(String key ReadData data)`
+
 
 ### Decisions to make
 
@@ -60,6 +55,12 @@
   * Lots of things (too many?) are in a single package `org.janelia.saalfeldlab.n5`
   * making subpackages could help when keeping things package protected
   * e.g. "blocks", "readdata", "kva", etc
+- do we remove lockForReading and lockForWriting from KVAs?
+  - this should work in principle, because not every backend can lock
+  - but Preibisch uses this api, so there will be fallout, and will 
+  - so maybe deprecate them?
+  - would need a new write API, what does it look like?
+    - e.g. `KeyValueAccess.write(String key ReadData data)`
 
 ### ReadData ideas
 
