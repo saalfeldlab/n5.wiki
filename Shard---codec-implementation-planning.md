@@ -11,8 +11,7 @@
 
 ### short term
 
-- [ ] release current master as of (2025-June-26)
-- [ ] Add and run benchmarks (see [Tobi's comment](https://github.com/saalfeldlab/n5/pull/156#discussion_r2149745219))
+
 - [ ] refactor methods in `ShardParameters`
 - [ ] low-level API details (e.g. naming. `DataBlockCodec` vs `ArrayCodec`, `Compressor` to `ByteCodec[]`s)
 - [ ] migrate things accepting just a `Compressor` to things accepting a `Codec[]`
@@ -183,3 +182,5 @@ Different "flavors" of shards would be useful in general.
    - consider `slice`, `limit`, `split`, discussion [here](https://github.com/saalfeldlab/n5/pull/137#discussion_r1943872751)
    - consider `head`, `tail` methods.
 - [x] TODO for John. Do we have tests for `ConcatenatedBytesCodecs`? Write some if not. [done](https://github.com/saalfeldlab/n5/commit/19af7cc5411c3a5da1b929e87f49eb4686b9826d)
+- [x] release current master as of (2025-June-26)
+- [x] Add and run benchmarks (see [Tobi's comment](https://github.com/saalfeldlab/n5/pull/156#discussion_r2149745219))
