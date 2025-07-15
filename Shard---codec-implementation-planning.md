@@ -19,7 +19,7 @@
 - [ ] fix locked file channel (see [#141](https://github.com/saalfeldlab/n5/issues/141))
 
 - [ ] update n5-zarr 
-  -  in progress in [`wip/codecsShards`](https://github.com/saalfeldlab/n5-zarr/tree/wip/codecsShards) and [`wip/codecsReadData-refactor`](https://github.com/saalfeldlab/n5-zarr/tree/wip/codecsReadData-refactor)k
+  -  in progress in [`wip/codecsShards`](https://github.com/saalfeldlab/n5-zarr/tree/wip/codecsShards) and [`wip/codecsReadData-refactor`](https://github.com/saalfeldlab/n5-zarr/tree/wip/codecsReadData-refactor)
 
 
 ### medium term
